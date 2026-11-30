@@ -15,7 +15,12 @@ on:
       - 'social/**'
   schedule:
       - cron: '30 13 * * *' # ~19:00 IST daily
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      min_hours:
+        description: 'Hours since the last post before a new one may go (default 20; 0 = post now, on his order)'
+        required: false
+        default: '20'
 
 permissions:
   contents: write       # commit .posted* and .drive-archived markers back
@@ -79,6 +84,7 @@ jobs:
       - name: Publish to Instagram
         env:
           IG_USER_ID:    ${{ secrets.IG_USER_ID }}
+          MIN_HOURS_BETWEEN_POSTS: ${{ github.event.inputs.min_hours || '20' }}
           IG_PAGE_TOKEN: ${{ secrets.IG_PAGE_TOKEN }}
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://anirudh-kapoor.com' }}
         run: python scripts/ig_publish.py
@@ -86,6 +92,7 @@ jobs:
       # -- Facebook
       - name: Publish to Facebook
         env:
+          MIN_HOURS_BETWEEN_POSTS: ${{ github.event.inputs.min_hours || '20' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID:    ${{ secrets.FB_PAGE_ID }}
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://anirudh-kapoor.com' }}
@@ -94,6 +101,7 @@ jobs:
       # -- LinkedIn
       - name: Publish to LinkedIn
         env:
+          MIN_HOURS_BETWEEN_POSTS: ${{ github.event.inputs.min_hours || '20' }}
           LINKEDIN_ACCESS_TOKEN:  ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}
           LINKEDIN_CLIENT_ID:     ${{ secrets.LINKEDIN_CLIENT_ID }}
