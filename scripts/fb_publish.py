@@ -78,6 +78,11 @@ def resolve_page_token(tok):
 
 def publish(ref, m, page_token):
     """Unpublished photo per slide, then a single feed post with all of them."""
+    if m.get('type') == 'reel':
+        # FBREEL (30 Nov 2026): a reel is one video, posted to the Page as a video with the caption.
+        r = _req('POST', '%s/videos' % PAGE_ID,
+                 data={'file_url': media_url(ref, m['media'][0]), 'description': m.get('caption', ''), 'access_token': page_token})
+        return r['id']
     fbids = []
     for fn in m["media"]:
         r = _req("POST", "%s/photos" % PAGE_ID,
