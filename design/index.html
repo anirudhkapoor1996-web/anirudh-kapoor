@@ -18,7 +18,11 @@
 <nav class="nav" id="nav">
   <a class="wm" href="/"><img src="/assets/logo-ink.png" alt="Anirudh Kapoor monogram"><span>ANIRUDH&nbsp;KAPOOR</span></a>
   <div class="links">
-    <a href="#work">Work</a>
+    <a href="#work">Design</a>
+    <a href="/design/artwork.html">Artwork</a>
+    <a href="/design/ai-brains.html">AI&nbsp;Brains</a>
+    <a href="/design/automations.html">Automations</a>
+    <a href="/design/apps.html">Apps</a>
     <a href="/Archive.html">Archive</a>
     <a href="/design/studio.html">Studio</a>
     <a href="#witness">Writing</a>
@@ -47,7 +51,7 @@
       <span><b>Gurgaon</b> / Worldwide</span>
       <span><b>18</b> disciplines</span>
     </div>
-    <a class="soonband" href="mailto:support@anirudh-kapoor.com?subject=AI%20Brains%20for%20my%20business"><span class="pill">Coming soon</span><span class="t">AI Brains for <em>Business Automations</em></span><span class="go">Register interest →</span></a>
+    <a class="soonband" href="/design/studio.html"><span class="pill">Taking remote work</span><span class="t">Design, artwork, <em>AI Brains</em>, automations and apps</span><span class="go">See the wings →</span></a>
   </div>
   <div class="scrollcue"><span>Scroll</span><span class="ln"></span></div>
 </header>
@@ -353,7 +357,11 @@ HTML.classList.add('ready');
 @media(hover:none){.wt span{opacity:1;}}
 @media(max-width:900px){.wgrid{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(140px,38vw,230px);}}
 </style>
-<style id="ak-mobilemenu">
+<style id="ak-wingnav">/* 30 Nov 2026: wing tabs added to the nav; keep it on one line, menu below 1280px */
+@media(min-width:1280px) and (max-width:1560px){.nav .links{gap:20px;font-size:11.5px;letter-spacing:.08em}}
+@media(min-width:981px) and (max-width:1279px){.nav .links{display:none}.nav .menu{display:block}
+body.nav-open .nav .links{display:flex;flex-direction:column;gap:16px;align-items:flex-start;position:fixed;top:60px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:22px 28px 28px;z-index:59;}}
+</style><style id="ak-mobilemenu">
 @media(max-width:980px){
   body.nav-open .nav .links{display:flex;flex-direction:column;gap:16px;align-items:flex-start;position:fixed;top:60px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:22px 28px 28px;z-index:59;}
   .nav .menu{cursor:pointer;}
