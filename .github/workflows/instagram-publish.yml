@@ -58,7 +58,7 @@ jobs:
           import glob, json, os, pathlib, time, urllib.request
           site = os.environ.get("SITE_BASE_URL", "https://anirudh-kapoor.com").rstrip("/")
           urls = []
-          for p in sorted(glob.glob("social/A-*/post.json")):
+          for p in sorted(glob.glob("social/[!_]*/post.json")):
               d = pathlib.Path(p).parent
               if all((d / m).exists() for m in (".posted", ".posted-fb", ".posted-li")):
                   continue

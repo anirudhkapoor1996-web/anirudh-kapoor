@@ -40,3 +40,4 @@ This folder is the queue for the Designs Instagram account
   and variables → Actions).
 
 Folders beginning with `_` (like `_TEMPLATE`) are ignored by the publisher.
+
