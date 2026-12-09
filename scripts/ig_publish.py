@@ -75,9 +75,14 @@ def wait_ready(cid, tries=30, delay=10):
         time.sleep(delay)
     raise TransientError("container %s not ready" % cid)
 
+DEFAULT_COLLABS = ["anirudh.kapoor1996", "anirudh.kapoor.96"]
+
+
 def with_collab(d, m):
     """Add Instagram collaborators (max 3 usernames, no @) from post.json "collaborators"."""
-    c = [x.lstrip("@").strip() for x in (m.get("collaborators") or []) if x.strip()][:3]
+    # Default collaborators on EVERY AKD post (his order 9 Dec 2026): both personal accounts unless post.json sets its own list.
+    src = m.get("collaborators") if "collaborators" in m else DEFAULT_COLLABS
+    c = [x.lstrip("@").strip() for x in (src or []) if x.strip()][:3]
     if c: d = dict(d, collaborators=json.dumps(c))
     return d
 
@@ -88,7 +93,7 @@ def create_container(d, m):
     except (RateLimited, TransientError):
         raise
     except Exception as e:
-        if not m.get("collaborators"): raise
+        if not (m.get("collaborators") if "collaborators" in m else DEFAULT_COLLABS): raise
         print("collaborators rejected (%s) - posting without them" % str(e)[:160], file=sys.stderr)
         return api_post("%s/media" % UID, d)["id"]
 
