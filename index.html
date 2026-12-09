@@ -107,14 +107,19 @@
   @keyframes fadeUp{to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion:reduce){#intro{display:none!important;}}
 
-  /* AI Brains: a venture box like the others, in its own colour (Anirudh 16 Nov 19:24: the banner was too subtle) */
-  .vcard.brains{background:var(--ink);border-color:var(--ink);color:var(--paper);}
-  .vcard.brains:hover{background:color-mix(in oklch,var(--ink) 88%,var(--sage));border-color:var(--sage);}
-  .vcard.brains .vkick{color:color-mix(in oklch,var(--paper) 70%,transparent);}
-  .vcard.brains h2 em,.vcard.brains .enter{color:color-mix(in oklch,var(--sage) 70%,var(--paper));}
-  .vcard.brains p{color:color-mix(in oklch,var(--paper) 85%,transparent);}
-  .vcard.brains .soonpill{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-    background:var(--sage);color:var(--paper);padding:3px 8px;border-radius:2px;}
+  /* AI Brains box: same look as the other boxes; New tag; hover preview after 0.5s (Anirudh 9 Dec 2026) */
+  .vcard.brains{position:relative;overflow:hidden;}
+  .vcard.brains .newpill{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--sage);color:var(--sage);padding:3px 8px;border-radius:2px;}
+  .vcard.brains .pv{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .4s;pointer-events:none;overflow:hidden;background:#222;}
+  .vcard.brains .pvin{position:absolute;left:0;top:0;width:1200px;height:3600px;transform-origin:0 0;}
+  .vcard.brains .pvin iframe{width:1200px;height:3600px;border:0;filter:grayscale(1) brightness(.42);}
+  .vcard.brains.pvon .pv{opacity:1;}
+  .vcard.brains.pvon .pvs{position:absolute;left:0;top:0;animation:pvscroll 16s ease-in-out infinite alternate;}
+  @keyframes pvscroll{0%,6%{transform:translateY(0);}100%{transform:translateY(var(--pvend,0px));}}
+  .vcard.brains>*:not(.pv){position:relative;z-index:1;transition:color .3s;}
+  .vcard.brains.pvon>*:not(.pv),.vcard.brains.pvon h2 em,.vcard.brains.pvon .enter,.vcard.brains.pvon .newpill,.vcard.brains.pvon p,.vcard.brains.pvon .vkick{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55);}
+  .vcard.brains.pvon .newpill{border-color:#fff;}
+  @media (prefers-reduced-motion:reduce){.vcard.brains.pvon .pvs{animation:none;}}
   /* tablet: two per row */
   @media (max-width:1180px){
     .vrow{grid-template-columns:repeat(2,1fr);}
@@ -202,12 +207,13 @@
           <span class="enter">Enter Things.reviewed <span class="ar">→</span></span>
         </a>
 
-        <a class="vcard brains" href="mailto:support@anirudh-kapoor.com?subject=AI%20Brains%20for%20my%20business">
-          <span class="soonpill">Coming soon</span>
+        <a class="vcard brains" href="/design/ai-brains.html">
+          <span class="pv" aria-hidden="true"><span class="pvs"><span class="pvin"></span></span></span>
+          <span class="newpill">New</span>
           <span class="vkick">From Anirudh Kapoor Designs</span>
           <h2>AI Brains for <em>Business Automations</em></h2>
           <p>An AI brain that runs the daily work of a business — its follow-ups, records and routine decisions — built around how that business works.</p>
-          <span class="enter">Register interest <span class="ar">→</span></span>
+          <span class="enter">Explore AI Brains <span class="ar">→</span></span>
         </a>
       </div>
     </section>
@@ -235,6 +241,15 @@
   intro.addEventListener('click',function(){ clearTimeout(t); end(); });
   setTimeout(function(){ H.classList.remove('lock'); intro.style.display='none'; },4000); /* never trap the visitor */
 })();
+</script>
+<script>
+(function(){var c=document.querySelector('.vcard.brains');if(!c||!window.matchMedia('(hover:hover)').matches)return;var t=null,loaded=false;
+function go(){var pv=c.querySelector('.pvin'),s=c.clientWidth/1200;
+if(!loaded){var f=document.createElement('iframe');f.src='/design/ai-brains.html';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.setAttribute('loading','lazy');pv.appendChild(f);loaded=true;}
+pv.style.transform='scale('+s+')';var end=Math.max(0,3600*s-c.clientHeight);c.style.setProperty('--pvend',(-end)+'px');c.classList.add('pvon');}
+c.addEventListener('mouseenter',function(){t=setTimeout(go,500);});
+c.addEventListener('mouseleave',function(){clearTimeout(t);c.classList.remove('pvon');});
+c.addEventListener('focusin',function(){t=setTimeout(go,500);});c.addEventListener('focusout',function(){clearTimeout(t);c.classList.remove('pvon');});})();
 </script>
 </body>
 </html>
