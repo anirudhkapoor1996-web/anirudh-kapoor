@@ -107,19 +107,6 @@
   @keyframes fadeUp{to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion:reduce){#intro{display:none!important;}}
 
-  /* AI Brains box: same look as the other boxes; New tag; hover preview after 0.5s (Anirudh 9 Dec 2026) */
-  .vcard.brains{position:relative;overflow:hidden;}
-  .vcard.brains .newpill{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--sage);color:var(--sage);padding:3px 8px;border-radius:2px;}
-  .vcard.brains .pv{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .4s;pointer-events:none;overflow:hidden;background:#222;}
-  .vcard.brains .pvin{position:absolute;left:0;top:0;width:1200px;height:3600px;transform-origin:0 0;}
-  .vcard.brains .pvin iframe{width:1200px;height:3600px;border:0;filter:grayscale(1) brightness(.42);}
-  .vcard.brains.pvon .pv{opacity:1;}
-  .vcard.brains.pvon .pvs{position:absolute;left:0;top:0;animation:pvscroll 16s ease-in-out infinite alternate;}
-  @keyframes pvscroll{0%,6%{transform:translateY(0);}100%{transform:translateY(var(--pvend,0px));}}
-  .vcard.brains>*:not(.pv){position:relative;z-index:1;transition:color .3s;}
-  .vcard.brains.pvon>*:not(.pv),.vcard.brains.pvon h2 em,.vcard.brains.pvon .enter,.vcard.brains.pvon .newpill,.vcard.brains.pvon p,.vcard.brains.pvon .vkick{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55);}
-  .vcard.brains.pvon .newpill{border-color:#fff;}
-  @media (prefers-reduced-motion:reduce){.vcard.brains.pvon .pvs{animation:none;}}
   /* tablet: two per row */
   @media (max-width:1180px){
     .vrow{grid-template-columns:repeat(2,1fr);}
@@ -128,7 +115,7 @@
   /* phone: one per row */
   @media (max-width:600px){ .vrow{grid-template-columns:1fr;} }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/previews.css?v=1"></head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
 <div id="intro" aria-hidden="true">
@@ -158,57 +145,57 @@
       <div class="vlabel"><span class="num">01 — 08</span><span>The Ventures</span></div>
       <div class="vrow">
 
-        <a class="vcard" href="/design/">
+        <a class="vcard" data-pv="studio" href="/design/">
           <span class="vkick">Studio</span>
           <h2>Art and Design <em>Consultancy</em></h2>
           <p>Spaces, objects, identities &amp; software for clients — and soon, AI brains that run a business.</p>
           <span class="enter">Enter the studio <span class="ar">→</span></span>
         </a>
 
-        <a class="vcard" href="/khao/">
+        <a class="vcard" data-pv="khao" href="/khao/">
           <span class="vkick">Software</span>
           <h2><em>Khao</em></h2>
           <p>An app that helps you decide what to eat — designed, built and shipped solo, on the App Store and Google Play.</p>
           <span class="enter">Enter Khao <span class="ar">→</span></span>
         </a>
 
-        <a class="vcard" href="/exports/">
+        <a class="vcard" data-pv="exports" href="/exports/">
           <span class="vkick">Trade</span>
           <h2>AK <em>Exports</em></h2>
           <p>Curated gems, jewellery, handicrafts, art &amp; décor — to the world.</p>
           <span class="enter">Enter exports <span class="ar">→</span></span>
         </a>
 
-        <a class="vcard" href="https://akrealestatesolutions.co.in" target="_blank" rel="noopener">
+        <a class="vcard" data-pv="akres" href="https://akrealestatesolutions.co.in" target="_blank" rel="noopener">
           <span class="vkick">Software</span>
           <h2><em>AKRES</em></h2>
           <p>A CRM app for real-estate brokers — leads, listings &amp; follow-ups, in your pocket.</p>
           <span class="enter">Visit AKRES <span class="ar">↗</span></span>
         </a>
 
-        <a class="vcard" href="/rasalab/">
+        <a class="vcard" data-pv="rasa" href="/rasalab/">
           <span class="vkick">Music</span>
           <h2>AK.<em>RasaLabs</em></h2>
           <p>Instrumental music built on Indian rhythmic cycles — the foundation is time.</p>
           <span class="enter">Enter AK.RasaLabs <span class="ar">→</span></span>
         </a>
 
-        <a class="vcard" href="/anomalogy/">
+        <a class="vcard" data-pv="anom" href="/anomalogy/">
           <span class="vkick">Podcast</span>
           <h2><em>Anomalogy</em></h2>
           <p>A deep dive into the human condition, and what shapes it.</p>
           <span class="enter">Enter Anomalogy <span class="ar">→</span></span>
         </a>
 
-        <a class="vcard" href="/things-reviewed/">
+        <a class="vcard" data-pv="things" href="/things-reviewed/">
           <span class="vkick">Reviews</span>
           <h2>Things.<em>reviewed</em></h2>
           <p>Honest, unsponsored reviews of everyday things — by a product designer.</p>
           <span class="enter">Enter Things.reviewed <span class="ar">→</span></span>
         </a>
 
-        <a class="vcard brains" href="/design/ai-brains.html">
-          <span class="pv" aria-hidden="true"><span class="pvs"><span class="pvin"></span></span></span>
+        <a class="vcard brains" data-pv="brains" href="/design/ai-brains.html">
+          
           <span class="newpill">New</span>
           <span class="vkick">From Anirudh Kapoor Designs</span>
           <h2>AI Brains for <em>Business Automations</em></h2>
@@ -242,14 +229,6 @@
   setTimeout(function(){ H.classList.remove('lock'); intro.style.display='none'; },4000); /* never trap the visitor */
 })();
 </script>
-<script>
-(function(){var c=document.querySelector('.vcard.brains');if(!c||!window.matchMedia('(hover:hover)').matches)return;var t=null,loaded=false;
-function go(){var pv=c.querySelector('.pvin'),s=c.clientWidth/1200;
-if(!loaded){var f=document.createElement('iframe');f.src='/design/ai-brains.html';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.setAttribute('loading','lazy');pv.appendChild(f);loaded=true;}
-pv.style.transform='scale('+s+')';var end=Math.max(0,3600*s-c.clientHeight);c.style.setProperty('--pvend',(-end)+'px');c.classList.add('pvon');}
-c.addEventListener('mouseenter',function(){t=setTimeout(go,500);});
-c.addEventListener('mouseleave',function(){clearTimeout(t);c.classList.remove('pvon');});
-c.addEventListener('focusin',function(){t=setTimeout(go,500);});c.addEventListener('focusout',function(){clearTimeout(t);c.classList.remove('pvon');});})();
-</script>
-</body>
+
+<script src="/assets/previews.js?v=1" defer></script></body>
 </html>
