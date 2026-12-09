@@ -1,11 +1,11 @@
 (function(){if(!window.matchMedia('(hover:hover)').matches)return;
 var Y=function(id){return 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';};var P='/assets/projects/';
 var cfg={
-brains:{k:'pan',ms:3400,imgs:['/assets/brains/aos-dashboard-mac.jpg','/assets/brains/aos-dashboard-iphone.jpg','/assets/brains/sample-hotel-brain.jpg','/assets/brains/sample-studio-automations.jpg']},
+brains:{k:'pan',ms:3400,imgs:['/assets/brains/aos-dashboard-mac.jpg','/assets/brains/sample-hotel-brain.jpg','/assets/brains/sample-studio-automations.jpg','/assets/brains/design-wing.jpg']},
 studio:{k:'split',imgs:[P+'A-01/hero.jpg',P+'A-02/A-02-01.jpg',P+'A-11/A-11-cover.jpg',P+'A-01/cage.jpg',P+'A-03/A-03-01.jpg',P+'A-15/A-15-club-panel.jpg']},
-khao:{k:'strip',imgs:['/khao/assets/02-dish-detail.jpg','/khao/assets/04-leftover-remix.jpg','/khao/assets/03-dials.jpg','/khao/assets/05-household.jpg','/khao/assets/hero.jpg']},
+khao:{k:'split',imgs:['/khao/assets/01-deck.jpg','/khao/assets/02-dish-detail.jpg','/khao/assets/03-dials.jpg','/khao/assets/04-leftover-remix.jpg','/khao/assets/05-household.jpg','/khao/assets/hero.jpg']},
 exports:{k:'words',words:[['Gems','#0d3b2c','#1f7a5a'],['Jewellery','#6b4a10','#d9ac45'],['Handicrafts','#7d3219','#d17a45'],['Art and decor','#1f2a5c','#5469b8']]},
-akres:{k:'video',src:'/assets/previews/akres.mp4'},
+akres:{k:'split',imgs:['/assets/previews/akres/2_today_do_now_call_whatsapp.jpg','/assets/previews/akres/3_lead_best_match_and_call_tips.jpg','/assets/previews/akres/4_deal_send_upi_bill.jpg','/assets/previews/akres/5_matches_shortlist_pack_label.jpg','/assets/previews/akres/6_today_hindi.jpg','/assets/previews/akres/1_onboarding_starts_on_step1.jpg']},
 rasa:{k:'rasa'},
 anom:{k:'grid',ids:['dGTrR-uWOsc','k9qTirsTxZQ','Ihh6i8gkcvQ','8a8UqgNHrEg','VKIvV7IFSAs','zr3Pk9CHhyA','kN7tww5uWbQ','dGTrR-uWOsc']},
 things:{k:'grid',ids:['6gUzyQoe1yk','1xRVOJ5CfC0','81GRkfVIGIE','Q598RbTHJHs','TnV-QE2wLMM','32KBSXq_MEM','pMbxECDgnvs','vlqxYIFN1zw','V4Jg0qZ3uWU','6gUzyQoe1yk','1xRVOJ5CfC0','81GRkfVIGIE']}};

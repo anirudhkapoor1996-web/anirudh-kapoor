@@ -27,3 +27,5 @@
 .vcard .newpill{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--sage);color:var(--sage);padding:3px 8px;border-radius:2px;}
 .vcard[data-pv=brains] .pvl .shade{background:linear-gradient(180deg,rgba(10,10,8,.74),rgba(10,10,8,.66));}
 .pvl .word{color:rgba(255,255,255,.8);}
+
+.vcard[data-pv=khao] .pvl .col img,.vcard[data-pv=akres] .pvl .col img{object-position:50% 0;}
