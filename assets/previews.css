@@ -8,20 +8,18 @@
 .vcard.pvon .newpill{border-color:#fff;}
 .pvl .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s;}
 .pvl .sl.on{opacity:1;}
-.pvl .sl img{width:100%;height:100%;object-fit:cover;display:block;}
-.pvl .sl.on img{animation:pvzoom 6s ease-out forwards;}
-.pvl .grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000;}
+.pvl .sl img.bg{position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(16px) brightness(.7);}
+.pvl .sl img.fg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;}
+.pvl .grid{position:absolute;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000;}
 .pvl .grid img{width:100%;height:100%;object-fit:cover;display:block;}
-.pvl .sl.on .grid img{animation:none;}
-@keyframes pvzoom{from{transform:scale(1);}to{transform:scale(1.08);}}
-.pvl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.pvl .vfit{position:absolute;}
+.pvl .vfit video{display:block;width:100%;height:100%;object-fit:contain;}
 .pvl .word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;font-size:clamp(40px,4.4vw,64px);color:rgba(255,255,255,.3);}
 .pvl .poem{position:absolute;left:0;right:0;bottom:44px;z-index:4;text-align:right;padding:0 20px;font-family:var(--display);font-style:italic;font-size:clamp(22px,2vw,30px);color:rgba(255,255,255,.6);opacity:0;transition:opacity 1s;}
 .pvl .poem.on{opacity:1;}
 .pvl .swipe{position:absolute;inset:0;}
-.pvl .swipe .scard{position:absolute;left:50%;top:50%;width:40%;height:74%;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.55);background:#000;transition:transform .45s ease,opacity .45s;}
-.pvl .swipe .scard img{width:100%;height:100%;object-fit:cover;display:block;}
+.pvl .swipe .scard{position:absolute;left:50%;top:50%;height:78%;width:auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.55);background:#000;transition:transform .45s ease,opacity .45s;}
+.pvl .swipe .scard img{height:100%;width:auto;display:block;}
 .pvbtn{position:absolute;top:12px;right:12px;z-index:5;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.7);padding:5px 9px;border-radius:2px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;}
 .vcard.pvon .pvbtn{opacity:1;pointer-events:auto;}
 .vcard .newpill{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--sage);color:var(--sage);padding:3px 8px;border-radius:2px;}
-@media (prefers-reduced-motion:reduce){.pvl .sl.on img{animation:none;}}
