@@ -1,0 +1,22 @@
+{
+  "ref": "A-84",
+  "type": "carousel",
+  "ready": true,
+  "caption": "DLF MyPad — directional signs, from render to prototype (2018).\n\nSigns that look like a finished object before they exist. Directional and restroom plates for a club in Lucknow, drawn as brushed brass-tone panels set proud of black stone, then cut and photographed as prototypes: the lettering, the edge, the changing-room pictogram.\n\nSignage and wayfinding — Anirudh Kapoor. A·84.\n\nFull case study → anirudh-kapoor.com\n\n#signagedesign #wayfinding #environmentalgraphics #prototype #metalwork #DLF #typography #design",
+  "media": [
+    "slide-1.jpg",
+    "slide-2.jpg",
+    "slide-3.jpg",
+    "slide-4.jpg",
+    "slide-5.jpg",
+    "slide-6.jpg",
+    "slide-7.jpg"
+  ],
+  "review": {
+    "date": "2026-12-13",
+    "rules": "Business Skill v0.58: K-061, K-293, K-340, K-347, K-015, K-118",
+    "round1_words": "PASS: no hedges, no controlling words, no placeholders, no price talk",
+    "round2_facts": "PASS after fix: removed 'residential' (club type unverified); facts from Stable/DLF MyPad renders (Indoor/Outdoor Directional, Restrooms) and Prototype Photos 3-5 (files dated Oct 2018), site folder BLOCK-B1&B2-MY PAD, LKO; 'brass-tone' = what the photos show",
+    "round3_fit": "PASS: opens on the strongest true point; 2 claims; no invented client result; one next step"
+  }
+}

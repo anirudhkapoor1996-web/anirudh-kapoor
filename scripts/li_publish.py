@@ -109,6 +109,7 @@ def next_project(root):
         if ref.startswith("_") or (folder / MARKER).exists(): continue
         m = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
         if not m.get("ready") or not m.get("media"): continue
+        if m.get("type") == "reel": continue  # video reels go to LinkedIn through the n8n video workflow, never this image uploader
         return folder, ref, m
     return None
 
