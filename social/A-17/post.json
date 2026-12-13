@@ -1,0 +1,18 @@
+{
+  "ref": "A-17",
+  "type": "carousel",
+  "ready": true,
+  "caption": "Comic Con India — directional signage, Delhi (2018).\n\nA show floor is a crowd looking for the same few things: food, the stage, the restrooms. These pole signs answer at a glance: big capitals, one arrow per line, yellow above and black below so the board reads across the hall.\n\nSignage design and execution — Anirudh Kapoor. A·17.\n\nFull case study → anirudh-kapoor.com\n\n#signagedesign #wayfinding #environmentalgraphics #comiccon #eventdesign #graphicdesign #typography #design",
+  "media": [
+    "slide-1.jpg",
+    "slide-2.jpg",
+    "slide-3.jpg"
+  ],
+  "review": {
+    "date": "2026-12-13",
+    "rules": "Business Skill v0.58: K-061, K-293, K-340, K-347, K-015",
+    "round1_words": "PASS: no hedges, no controlling words, no placeholders",
+    "round2_facts": "PASS: facts from Stable/Comic con pole artwork (Food Court, Main Stage, Rest Rooms, ATM, yellow over black) and Archive A-17 (directional signage and execution, Delhi, 2018); no claim about footfall or results",
+    "round3_fit": "PASS: opens on the audience's need, then the design answer; 2 claims; one next step"
+  }
+}
