@@ -6,15 +6,16 @@ name: Social Publish
 #   LinkedIn
 # Then archives the project folder to Google Drive once all three succeed.
 #
-# Fires when slides or post.json are pushed under social/, or via Run workflow.
+# Fires when slides or post.json are pushed under social/, daily at 19:00 IST from n8n, or via Run workflow.
 
 on:
   push:
     branches: [main]
     paths:
       - 'social/**'
-  schedule:
-      - cron: '30 13 * * *' # ~19:00 IST daily
+  # Daily 19:00 IST start comes from n8n (workflow AKD Social Publish dispatch 19:00 IST) through workflow_dispatch.
+  # The GitHub cron was removed on 15 Dec 2026: GitHub started it 2.5 to 22 hours late on every day since 31 Oct 2026, and a
+  # late post inside the 20-hour guard would block the 19:00 one. Do not add it back beside the n8n start.
   workflow_dispatch:
     inputs:
       min_hours:
